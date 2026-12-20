@@ -1,0 +1,943 @@
+#root {
+  min-height: 100dvh;
+}
+
+.app-shell {
+  --vault-face-light: oklch(0.34 0.035 178);
+  --vault-face-dark: oklch(0.21 0.025 178);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 48%, oklch(0.34 0.045 178 / 0.28), transparent 33%),
+    radial-gradient(circle at 88% 0%, oklch(0.4 0.06 82 / 0.08), transparent 27%),
+    var(--surface-page);
+  isolation: isolate;
+}
+
+.app-shell::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    oklch(0.85 0.03 85 / 0.07) 4px
+  );
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 88px;
+  padding: 16px clamp(20px, 3vw, 56px);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 16px;
+}
+
+.museum-brand {
+  display: flex;
+  align-items: center;
+  color: var(--accent-bright);
+  gap: 12px;
+}
+
+.museum-brand > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.museum-brand strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+}
+
+.museum-brand span {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button,
+.system-notice button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  transition: transform 160ms ease-out, opacity 160ms ease-out;
+}
+
+.icon-button:hover,
+.system-notice button:hover {
+  color: var(--accent-bright);
+  transform: translateY(-2px);
+}
+
+.icon-button:active,
+.system-notice button:active {
+  transform: scale(0.95);
+}
+
+.system-notice {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(calc(100% - 32px), 42rem);
+  padding: 12px 12px 12px 20px;
+  color: var(--text-primary);
+  background: var(--green-800);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px oklch(0.1 0.02 178 / 0.5);
+  transform: translateX(-50%);
+  gap: 16px;
+}
+
+.lock-layout {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 3vw, 48px);
+  gap: 40px;
+}
+
+.vault-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.exhibit-copy {
+  max-width: 34rem;
+}
+
+.overline {
+  margin: 0 0 12px;
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.exhibit-copy h1,
+.entry-heading h2,
+.success-panel h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.exhibit-copy h1 {
+  max-width: 32rem;
+  font-size: clamp(48px, 5.2vw, 76px);
+  line-height: 0.98;
+}
+
+.exhibit-description {
+  max-width: 31rem;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.vault-dial {
+  position: relative;
+  align-self: center;
+  width: min(100%, 22rem);
+  margin: 28px auto 20px;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 24px 34px oklch(0.08 0.02 178 / 0.45));
+}
+
+.vault-dial > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vault-outer {
+  fill: var(--green-900);
+  stroke: oklch(0.48 0.04 178);
+  stroke-width: 2;
+}
+
+.vault-brass-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+.tick {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.tick-major {
+  stroke: var(--accent-bright);
+  stroke-width: 3;
+}
+
+.vault-face {
+  stroke: oklch(0.47 0.04 178);
+  stroke-width: 2;
+}
+
+.vault-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms ease-out;
+}
+
+.vault-rotor-line,
+.vault-hub-line {
+  fill: none;
+  stroke: var(--border-subtle);
+  stroke-width: 2;
+}
+
+.vault-bolt {
+  fill: var(--accent);
+}
+
+.vault-spoke {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.vault-hub {
+  fill: var(--green-950);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.vault-lock-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--accent-bright);
+  transform: translate(-50%, -50%);
+  gap: 8px;
+}
+
+.vault-lock-icon span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.vault-index {
+  position: absolute;
+  left: 50%;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transform: translateX(-50%);
+}
+
+.vault-index-top {
+  top: 15%;
+}
+
+.vault-index-bottom {
+  bottom: 14%;
+}
+
+.vault-dial.is-unlocked .vault-rotor {
+  transform: rotate(45deg);
+}
+
+.vault-dial.is-unlocked .vault-brass-ring,
+.vault-dial.is-unlocked .vault-hub {
+  stroke: var(--success-400);
+}
+
+.vault-dial.is-unlocked .vault-lock-icon {
+  color: var(--success-400);
+}
+
+.exhibit-meta {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  gap: 14px;
+}
+
+.meta-separator {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.entry-panel {
+  width: 100%;
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.code-form {
+  width: 100%;
+}
+
+.entry-heading {
+  margin-bottom: 24px;
+}
+
+.entry-heading h2,
+.success-panel h2 {
+  font-size: clamp(44px, 4vw, 60px);
+  line-height: 1;
+}
+
+.entry-heading > p:last-child {
+  max-width: 38rem;
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.code-entry {
+  margin-bottom: 16px;
+}
+
+.code-slots {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.code-slot {
+  position: relative;
+  height: 64px;
+  background: oklch(0.15 0.02 178 / 0.58);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.code-slot.is-current {
+  border-color: var(--accent-bright);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.code-slot.is-filled::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  content: '';
+  background: var(--accent-bright);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.code-slots.has-error {
+  animation: code-shake 240ms ease-out;
+}
+
+.code-slots.has-error .code-slot {
+  border-color: var(--danger-400);
+}
+
+.code-slots.has-error .code-slot.is-filled::after {
+  background: var(--danger-400);
+}
+
+.code-feedback {
+  min-height: 28px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.error-message {
+  color: var(--danger-400);
+  font-weight: 600;
+}
+
+.touch-keyboard {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.keyboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  gap: 16px;
+}
+
+.keyboard-note {
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.numeric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  gap: 12px;
+}
+
+.numeric-row .key-button,
+.numeric-row .edit-button {
+  min-height: 68px;
+}
+
+.numeric-row .key-button {
+  font-size: 26px;
+}
+
+.submit-button {
+  max-width: 34rem;
+}
+
+.key-button,
+.edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 8px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  background: var(--surface-key);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 oklch(0.12 0.02 178);
+  transition: transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+.key-button:hover,
+.edit-button:hover {
+  color: var(--accent-bright);
+  background: var(--green-800);
+  transform: translateY(-2px);
+}
+
+.key-button:active,
+.edit-button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+.editing-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.edit-button {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  gap: 10px;
+}
+
+.submit-button,
+.reset-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 20px;
+  padding: 14px 24px;
+  color: var(--green-950);
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: var(--accent-bright);
+  border: 1px solid var(--accent-bright);
+  border-radius: 8px;
+  transition: transform 160ms ease-out, opacity 160ms ease-out;
+}
+
+.submit-button:hover:not(:disabled),
+.reset-button:hover {
+  transform: translateY(-2px);
+}
+
+.submit-button:active:not(:disabled),
+.reset-button:active {
+  transform: translateY(1px);
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: success-enter 240ms ease-out;
+}
+
+.success-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 32px;
+  color: var(--success-400);
+  border: 1px solid var(--success-400);
+  border-radius: 50%;
+}
+
+.success-description {
+  max-width: 35rem;
+  margin: 24px 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.access-line {
+  display: flex;
+  align-items: center;
+  color: var(--success-400);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  gap: 10px;
+}
+
+.access-light {
+  width: 9px;
+  height: 9px;
+  background: var(--success-400);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--success-400);
+}
+
+.reset-button {
+  justify-content: center;
+  max-width: 24rem;
+  margin-top: 36px;
+  gap: 12px;
+}
+
+.auto-reset {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.screen-footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px 24px 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+  gap: 32px;
+}
+
+@keyframes code-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+@keyframes success-enter {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (min-width: 961px) {
+  .lock-layout {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(40px, 5vw, 88px);
+  }
+
+  .entry-panel {
+    justify-self: end;
+  }
+
+  .vault-dial {
+    width: min(100%, 25rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    overflow: visible;
+  }
+
+  .fullscreen-button {
+    display: none;
+  }
+
+  .topbar {
+    min-height: 72px;
+    padding: 10px 24px;
+  }
+
+  .lock-layout {
+    max-width: 42rem;
+    padding: 20px 32px;
+    gap: 22px;
+  }
+
+  .vault-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8rem;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    gap: 24px;
+  }
+
+  .exhibit-copy h1 {
+    font-size: 44px;
+  }
+
+  .exhibit-description {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .vault-dial {
+    grid-column: 2;
+    grid-row: 1;
+    width: 8rem;
+    margin: 0;
+  }
+
+  .exhibit-meta {
+    display: none;
+  }
+
+  .entry-panel {
+    justify-self: center;
+  }
+
+  .entry-heading {
+    margin-bottom: 14px;
+  }
+
+  .entry-heading h2,
+  .success-panel h2 {
+    font-size: 40px;
+  }
+
+  .entry-heading > p:last-child {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .code-entry {
+    margin-bottom: 8px;
+  }
+
+  .code-slot {
+    height: 54px;
+  }
+
+  .code-feedback {
+    min-height: 22px;
+    margin-top: 4px;
+  }
+
+  .keyboard-heading {
+    min-height: 36px;
+    margin-bottom: 2px;
+  }
+
+  .numeric-row {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .numeric-row .key-button,
+  .numeric-row .edit-button {
+    min-height: 54px;
+  }
+
+  .submit-button {
+    min-height: 56px;
+    margin-top: 14px;
+  }
+
+  .screen-footer {
+    padding: 6px 16px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 64px;
+    padding: 8px 16px;
+  }
+
+  .museum-brand {
+    gap: 8px;
+  }
+
+  .museum-brand strong {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .museum-brand span {
+    display: none;
+  }
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lock-layout {
+    padding: 16px 16px 20px;
+    gap: 18px;
+  }
+
+  .vault-panel {
+    display: block;
+    text-align: left;
+  }
+
+  .vault-panel .overline {
+    display: none;
+  }
+
+  .exhibit-copy h1 {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .exhibit-description {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .vault-dial {
+    display: none;
+  }
+
+  .entry-heading .overline {
+    display: none;
+  }
+
+  .entry-heading {
+    margin-bottom: 12px;
+  }
+
+  .entry-heading h2,
+  .success-panel h2 {
+    font-size: 34px;
+  }
+
+  .code-slots {
+    gap: 6px;
+  }
+
+  .code-slot {
+    height: 48px;
+  }
+
+  .code-slot.is-filled::after {
+    width: 10px;
+    height: 10px;
+  }
+
+  .code-feedback {
+    font-size: 12px;
+  }
+
+  .keyboard-heading > span {
+    font-size: 12px;
+  }
+
+  .numeric-row .key-button,
+  .numeric-row .edit-button {
+    min-height: 52px;
+  }
+
+  .numeric-row .key-button {
+    font-size: 22px;
+  }
+
+  .edit-button {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .submit-button {
+    margin-top: 12px;
+  }
+
+  .screen-footer {
+    display: none;
+  }
+}
+
+@media (min-width: 961px) and (max-height: 850px) {
+  .topbar {
+    min-height: 72px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .lock-layout {
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+
+  .exhibit-copy h1 {
+    font-size: 52px;
+  }
+
+  .exhibit-description {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .vault-dial {
+    width: min(100%, 16rem);
+    margin-top: 16px;
+    margin-bottom: 12px;
+  }
+
+  .entry-heading {
+    margin-bottom: 14px;
+  }
+
+  .entry-heading h2 {
+    font-size: 44px;
+  }
+
+  .entry-heading > p:last-child {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .code-entry {
+    margin-bottom: 8px;
+  }
+
+  .code-slot {
+    height: 50px;
+  }
+
+  .code-feedback {
+    min-height: 22px;
+    margin-top: 4px;
+  }
+
+  .keyboard-heading {
+    min-height: 38px;
+    margin-bottom: 2px;
+  }
+
+  .numeric-row {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .numeric-row .key-button,
+  .numeric-row .edit-button {
+    min-height: 52px;
+  }
+
+  .submit-button {
+    min-height: 54px;
+    margin-top: 14px;
+  }
+
+  .screen-footer {
+    padding-top: 6px;
+    padding-bottom: 10px;
+  }
+}
+
+@media (pointer: coarse) {
+  .fullscreen-button,
+  .screen-footer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Внешний бейдж публикации не должен перекрыть интерфейс квеста. */
+.kimi-brand-container {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

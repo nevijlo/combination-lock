@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101d1b" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="description" content="Цифровой кодовый замок для музейного квеста в браузере планшета" />
+    <title>Кодовый замок — музейный квест</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      window.MUSEUM_LOCK_CONFIG = {
+        password: '86535241',
+        autoResetSeconds: 30,
+      };
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

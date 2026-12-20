@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green-950: oklch(0.19 0.025 178);
+  --green-900: oklch(0.23 0.03 178);
+  --green-850: oklch(0.27 0.032 178);
+  --green-800: oklch(0.31 0.035 178);
+  --green-700: oklch(0.4 0.045 178);
+  --brass-500: oklch(0.74 0.105 82);
+  --brass-400: oklch(0.82 0.09 85);
+  --paper-100: oklch(0.94 0.018 88);
+  --paper-300: oklch(0.8 0.025 88);
+  --paper-500: oklch(0.67 0.025 178);
+  --danger-400: oklch(0.75 0.13 30);
+  --success-400: oklch(0.78 0.12 155);
+
+  --surface-page: var(--green-950);
+  --surface-raised: var(--green-900);
+  --surface-key: var(--green-850);
+  --text-primary: var(--paper-100);
+  --text-secondary: var(--paper-300);
+  --text-muted: var(--paper-500);
+  --accent: var(--brass-500);
+  --accent-bright: var(--brass-400);
+  --border-subtle: oklch(0.42 0.035 178 / 0.58);
+  --focus-ring: var(--brass-400);
+
+  font-family: 'Manrope Variable', sans-serif;
+  color: var(--text-primary);
+  background: var(--surface-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--surface-page);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--green-950);
+  background: var(--brass-400);
+}
